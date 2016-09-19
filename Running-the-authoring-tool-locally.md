@@ -1,7 +1,10 @@
-The StoryMap authoring tool is rather nontrivial to set up locally because it
+The StoryMap authoring tool takes a while to set up locally because it
 relies on connecting to a database, file store and the Google authentication
 platform. The steps below aren't the only way to set it up, but they are the
 simplest for getting the tool up and running.
+
+Note that this will only work for OS X, Linux and Windows with a Bash shell
+installed.
 
 ## 1. Install dependencies
 
@@ -54,6 +57,9 @@ it whatever name you like, and fill in the "Restrictions" like so:
 
 **Authorised redirect URIs**: `http://localhost:5000/google/auth/verify` and `http://127.0.0.1:5000/google/auth/verify`
 
+Keep the webpage open, because you'll need to copy the "Client ID" and
+"Client secret" in the next step.
+
 ## 4. Set up environment variables
 
 In your StoryMapJS directory, copy `env.sh.example` to `env.sh` and edit the
@@ -80,3 +86,16 @@ export AWS_SECRET_ACCESS_KEY="<your minio secret key goes here>"
 export GOOGLE_CLIENT_ID="<your google client id goes here>"
 export GOOGLE_CLIENT_SECRET="<your google client secret goes here>"
 ```
+
+## 5. Test it!
+
+You should now be able to install dependencies and run a local server using:
+
+```
+pip install -r requirements.txt
+source env.sh
+fab serve
+```
+
+If everything works, you should be able to visit `http://localhost:5000/select/`
+and start building a StoryMap!
