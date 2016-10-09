@@ -1,37 +1,50 @@
-The StoryMap authoring tool takes a while to set up locally because it
-relies on connecting to a database, file store and the Google authentication
-platform. The steps below aren't the only way to set it up, but they are the
-simplest for getting the tool up and running.
+The StoryMap authoring tool is non-trivial to set up locally as it relies on 3 things:
+a **database** a **file store** (i.e. AWS or a local equivalent) and the **Google authentication platform**.
+These steps are the simplest way we have found to get the tool up and running.
 
-Note that this will only work for OS X, Linux and Windows with a Bash shell
+**Note:** this will only work for *OS X*, *Linux* and *Windows with a Bash shell*
 installed.
+
+## 0. Storage Mode
+There are 3 ways you can run the authoring tool:
+### Test Mode
+Simplest option. Storage is non-permanent (only lasts per session).
+### Using Local Storage
+Using Minio.  *(Not Recommended)*
+Gives free local permanent storage. Requires use of the `302-master` branch. 
+This option was created for development without the use of AWS and is not fully feature complete but it does the job.
+### Using External Storage
+This option uses the AWS.
+Best option. How authoring tool is run in production.
 
 ## 1. Dependencies
 
-In order to run the StoryMap authoring tool locally, you first need to set-up
+In order to run the StoryMap authoring tool locally, you first need to set-up:
 
 * [Python 2.7](https://www.python.org/downloads/) - including pip
+* [fablib](https://github.com/NUKnightLab/fablib) - Place in project's parent directory. Follow appropriate setup guide.
 * [MongoDB](https://www.mongodb.com/)
-* Storage options:
-  * Test mode - this mode is the easiest to run but the storage is not permanent (only lasts per session).
-  * [AWS S3](http://docs.aws.amazon.com/AmazonS3/latest/gsg/SigningUpforS3.html) - this is the best option and is how it is ran in production.
-  * For free local permanent storage use [Minio](https://minio.io/) - both the `minio` server and `mc` client. This option requires use of the 302-master branch, it was created for development without the use of AWS and is not fully feature complete but it does the job. This option is Not Recommended.
-* [fablib](https://github.com/NUKnightLab/fablib) - download and place this in the parent directory to the project, following its own setup guide.
+* One of the Storage Options:
+  * Test mode 
+  * [AWS S3](http://docs.aws.amazon.com/AmazonS3/latest/gsg/SigningUpforS3.html) 
+  * [Minio](https://minio.io/)
+    - both the `minio` server and `mc` client. 
+
 
 Follow the "Getting Started" instructions for your platform for each tool. The
 rest of this guide assumes you have both a MongoDB server and a Storage server
-running with their default settings, and that you know how to run the Minio
-client tool `mc` (if using minio). It also assumes that you run the StoryMap server on its
-default address of `localhost:5000`. If your setup is different, please
-substitute your own addresses and configuration in the commands below.
+running with their default settings, It also assumes that you run the StoryMap 
+server on its default address of `localhost:5000`. If you are using Minio we 
+assume you know how to run the Minio client tool `mc`. If your setup is different, 
+please substitute your own addresses and configuration in the commands below.
 
-## 2. Create a bucket
+## 2. Create a Bucket
 
 ### Test Mode:
 No action needed.
 
 ### AWS
-[AWS instructions](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html).
+[Use the instructions provided on the AWS website.](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html).
 
 ### Minio 
  This will function as a local clone of Amazon S3, and will be used for storing
@@ -145,7 +158,7 @@ You should now be able to install dependencies and run a local server using:
 If everything works, you should be able to visit `http://localhost:5000/select/`
 and start building a StoryMap!
 
-## 6. Run the integration tests.
+## 6. Run the Integration Tests
 
 To run a test you do not need to have a server running, additionally the tests will automatically start their server on a different port so it should not matter if you do. Test mode will automatically start the server using Test Mode so no data will be stored and minimal setup is required.
 
