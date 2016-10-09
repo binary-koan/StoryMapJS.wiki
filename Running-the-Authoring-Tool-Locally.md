@@ -5,7 +5,7 @@ These steps are the simplest way we have found to get the tool up and running.
 **Note:** this will only work for *OS X*, *Linux* and *Windows with a Bash shell*
 installed.
 
-## 0. Storage Mode
+## 0. File Store Options
 There are 3 ways you can choose to handle the storage for the authoring tool.
 ### Test Mode
 Simplest option. Storage is non-permanent (only lasts per session).
@@ -26,7 +26,7 @@ In order to run the StoryMap authoring tool locally, you first need to set-up:
 * [Python 2.7](https://www.python.org/downloads/) - including pip
 * [fablib](https://github.com/NUKnightLab/fablib) - Place in project's parent directory. Follow appropriate setup guide.
 * [MongoDB](https://www.mongodb.com/)
-* Your Storage Options:
+* Your File Store Option
   * Test mode - No action needed. 
   * [AWS S3](http://docs.aws.amazon.com/AmazonS3/latest/gsg/SigningUpforS3.html) 
   * [Minio](https://minio.io/)
