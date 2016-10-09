@@ -6,16 +6,18 @@ These steps are the simplest way we have found to get the tool up and running.
 installed.
 
 ## 0. Storage Mode
-There are 3 ways you can run the authoring tool:
+There are 3 ways you can choose to handle the storage for the authoring tool.
 ### Test Mode
 Simplest option. Storage is non-permanent (only lasts per session).
+### Using External Storage
+This option uses the AWS.
+Best and most reliable option. this is how authoring tool is run in production.
 ### Using Local Storage
 Using Minio.  *(Not Recommended)*
 Gives free local permanent storage. Requires use of the `302-master` branch. 
 This option was created for development without the use of AWS and is not fully feature complete but it does the job.
-### Using External Storage
-This option uses the AWS.
-Best option. How authoring tool is run in production.
+
+Decide which option is best for your environment/use case and then continue to the next step.
 
 ## 1. Dependencies
 
@@ -24,8 +26,8 @@ In order to run the StoryMap authoring tool locally, you first need to set-up:
 * [Python 2.7](https://www.python.org/downloads/) - including pip
 * [fablib](https://github.com/NUKnightLab/fablib) - Place in project's parent directory. Follow appropriate setup guide.
 * [MongoDB](https://www.mongodb.com/)
-* One of the Storage Options:
-  * Test mode 
+* Your Storage Options:
+  * Test mode - No action needed. 
   * [AWS S3](http://docs.aws.amazon.com/AmazonS3/latest/gsg/SigningUpforS3.html) 
   * [Minio](https://minio.io/)
     - both the `minio` server and `mc` client. 
@@ -95,7 +97,7 @@ No action needed.
 In your StoryMapJS directory, copy `env.sh.example` to `env.sh` and edit the
 environment variables there to point to your MongoDB, Minio and Google auth.
 
-If you are using Test Mode then no further editing is required after copying the file.
+If you are using *Test Mode then no further editing* is required after copying the file.
 
 Otherwise, replace these variables with the appropriate values:
 
