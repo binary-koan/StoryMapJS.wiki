@@ -110,6 +110,7 @@ MongoDB settings:
  export DB_PORT__DEFAULT="27017"
  export DB_NAME__DEFAULT="storymapjs"
  ```
+
 S3 storage settings:
 * AWS:
  ```bash
