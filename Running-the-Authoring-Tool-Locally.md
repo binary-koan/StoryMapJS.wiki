@@ -147,6 +147,7 @@ You should now be able to install dependencies and run a local server using:
  ```
  pip install -r requirements.txt
  source env.sh
+ fab build
  TEST_MODE=on fab serve
  ``` 
 
@@ -155,6 +156,7 @@ You should now be able to install dependencies and run a local server using:
  ```
  pip install -r requirements.txt
  source env.sh
+ fab build
  fab serve
  ```
 
@@ -168,6 +170,7 @@ To run a test you do not need to have a server running, additionally the tests w
 The most consistent way that we've been able to run tests is to manually downgrade Firefox to version 46 and run the tests to run using Firefox as the browser with the following command:
 
 ```
+fab build
 BROWSER=firefox fab test
 ```
 
